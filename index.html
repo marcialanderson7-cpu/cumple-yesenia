@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños!</title>
+
+  <style>
+
+    html, body {
+      margin: 0;
+      padding: 0;
+          background: linear-gradient(to bottom right, #8a59c9, #7234b8);
+      font-family: 'Segoe UI', sans-serif;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .pantalla-inicio {
+      position: fixed;
+      inset: 0;
+      background-color: #5b1b97;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .pantalla-inicio button {
+      padding: 1.5rem 3rem;
+      font-size: 2rem;
+      background-color: #07080f;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .contenido {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: none;
+      z-index: 5;
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #eb79e1cb;
+      text-align: center;
+      margin-top: 140px;
+      text-shadow: 2px 2px #000;
+      z-index: 5;
+      position: relative;
+    }
+
+    #pastel {
+      width: 500px;
+      display: block;
+      margin: 160px auto;
+      z-index: 5;
+      position: relative;
+    }
+
+    .decoracion {
+      position: absolute;
+      width: 500px;
+      top: 300px;
+      z-index: 3;
+    }
+
+    .izquierda { left: 1px; }
+    .derecha { right: 0px; }
+
+    .confeti {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+ .globo { position: fixed; 
+  bottom: -120px; 
+  width: 60px; 
+  height: 80px; 
+  border-radius: 50% 50% 45% 45%; 
+  z-index: 2; 
+  animation: subirGlobo linear forwards;
+ }
+    .globo::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cola {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      width: 2px;
+      height: 60px;
+      background: rgba(255,255,255,0.5);
+      transform-origin: top;
+      animation: moverCola 1.5s ease-in-out infinite;
+    }
+
+    @keyframes subirGlobo {
+      to {
+        transform: translateY(-120vh);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes moverCola {
+      0% { transform: rotate(5deg); }
+      50% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+    
+
+    @keyframes caerIzquierda {
+      to {
+        transform: translate(100vw, 100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes caerDerecha {
+      to {
+        transform: translate(-100vw, 100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .decoracion { width: 180px; top: 80px; }
+      h1 { font-size: 2.8rem; }
+      #pastel { width: 300px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="pantalla-inicio" id="pantallaInicio">
+    <button onclick="iniciarCelebracion()">🎁 Presiona aquí</button>
+  </div>
+
+  <div class="contenido" id="contenido">
+    <img class="decoracion izquierda"
+      src="https://www.image2url.com/r2/default/images/1778533014674-0ee8f5d1-43aa-4db3-b3b5-66075500db56.png">
+
+    <img class="decoracion derecha"
+      src="https://www.image2url.com/r2/default/images/1778536517359-67228cc0-90c6-4a9a-a6dc-f9917dc6d0e1.png">
+
+    <h1>Feliz cumpleaños Yesenia 🎂</h1>
+
+    <img id="pastel"
+      src="https://www.image2url.com/r2/default/images/1778532695880-b24d7fcc-de48-4368-9c29-10ce2aecce0d.png">
+  </div>
+
+  <audio id="musicaFondo"
+    src="https://www.image2url.com/r2/default/audio/1778534122194-af9b8731-953a-4fe2-a241-c3d7b82712f8.mp3"
+    preload="auto"></audio>
+
+  <audio id="confetiSound"
+    src="https://image2url.com/r2/default/audio/1769667209387-b89341f0-47e8-47d5-bf05-328c6572b6a0.mp3"
+    preload="auto"></audio>
+
+  <audio id="aplauso"
+    src="https://image2url.com/r2/default/audio/1769667449608-0e2185c9-c8af-4a9d-9856-a6e84ebe3c46.mp3"
+    preload="auto"></audio>
+
+  <script>
+    const musica = document.getElementById("musicaFondo");
+    const botonBiblioteca = document.getElementById("botonBiblioteca");
+
+    function iniciarCelebracion() {
+      document.getElementById("pantallaInicio").style.display = "none";
+      document.getElementById("contenido").style.display = "block";
+
+      const confeti = document.getElementById("confetiSound");
+      const aplauso = document.getElementById("aplauso");
+
+      musica.volume = 0.8;
+      confeti.volume = 0.7;
+      aplauso.volume = 0.10;
+
+      musica.play();
+      confeti.play();
+
+      setTimeout(() => {
+        aplauso.play();
+      }, 2000);
+
+      lanzarConfeti();
+      lanzarGlobos(); 
+    }
+
+    musica.onended = () => {
+      if (botonBiblioteca) botonBiblioteca.style.display = "block";
+    };
+
+    function lanzarConfeti() {
+      for (let i = 0; i < 120; i++) {
+        const c = document.createElement("div");
+        c.className = "confeti";
+        c.style.left = Math.random() * window.innerWidth + "px";
+        c.style.top = "-20px";
+        c.style.backgroundColor = `hsl(${Math.random() * 360},100%,50%)`;
+
+        const dur = Math.random() * 3 + 4;
+        c.style.animation = Math.random() > 0.5
+          ? `caerIzquierda ${dur}s linear`
+          : `caerDerecha ${dur}s linear`;
+
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), dur * 1000);
+      }
+    }
+
+function lanzarGlobos() {
+
+ const colores = [
+ "#2b0a3d", // morado oscuro
+  "#6a1b9a", // morado kuromi
+  "#ff4fa3", // rosa fuerte
+  "#111111", // negro
+  "#d9b3ff"  // lavanda
+];
+
+  const totalGlobos = 40;
+
+  for (let i = 0; i < totalGlobos; i++) {
+
+    setTimeout(() => { 
+
+      const globo = document.createElement("div");
+      globo.className = "globo";
+
+      globo.style.left = Math.random() * window.innerWidth + "px";
+
+      globo.style.bottom = (-80 - Math.random() * 120) + "px";
+
+      globo.style.background =
+        colores[Math.floor(Math.random() * colores.length)];
+
+      const duracion = Math.random() * 30 + 90;
+      globo.style.animationDuration = duracion + "s";
+
+      const cola = document.createElement("div");
+      cola.className = "cola";
+      globo.appendChild(cola);
+
+      document.body.appendChild(globo);
+
+      setTimeout(() => {
+        globo.remove();
+      }, duracion * 1000);
+
+    }, i * 1200); 
+  }
+}
+
+  </script>
+
+</body>
+</html> 
